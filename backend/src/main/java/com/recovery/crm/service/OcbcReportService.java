@@ -28,6 +28,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -73,6 +74,9 @@ public class OcbcReportService {
     private final AccessControlService accessControlService;
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
+
+    @Value("${app.storage.upload-dir:uploads}")
+    private String uploadDirRoot;
 
     public OcbcReportService(OcbcPerformanceReportRepository reportRepository,
                              OcbcPerformanceRowRepository rowRepository,
@@ -1427,7 +1431,7 @@ public class OcbcReportService {
 
     private String storeFile(byte[] bytes, String fileName) {
         try {
-            Path dir = Paths.get("uploads", "ocbc");
+            Path dir = Paths.get(uploadDirRoot, "ocbc");
             Files.createDirectories(dir);
             String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
             Path target = dir.resolve(ts + "_" + fileName);

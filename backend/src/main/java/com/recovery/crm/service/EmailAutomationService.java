@@ -66,6 +66,9 @@ public class EmailAutomationService {
     @Value("${app.graph.mailbox:recovery-imports@finrecover.local}")
     private String mailbox;
 
+    @Value("${app.storage.upload-dir:uploads}")
+    private String uploadDirRoot;
+
     private int pollIntervalMinutes = 15;
     private boolean requireManualApproval = true;
 
@@ -216,7 +219,7 @@ public class EmailAutomationService {
                                                     String graphMsgId) throws IOException {
         Map<String, Object> preview = excelService.previewValidationCounts(bytes, fileName);
 
-        Path dir = Paths.get("uploads", "email-staging");
+        Path dir = Paths.get(uploadDirRoot, "email-staging");
         Files.createDirectories(dir);
         String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
         Path stagedPath = dir.resolve(ts + "_" + fileName.replaceAll("[^a-zA-Z0-9._-]", "_"));

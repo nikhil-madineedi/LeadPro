@@ -103,6 +103,18 @@ class BankCustomerManagementApplicationTests {
     }
 
     @Test
+    void shouldExposeRenderActuatorHealthWithoutSensitiveDetails() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.components").doesNotExist());
+
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
     void shouldImportAllN1N2N3CustomersAndPreserveSourceDataAndDualCdBuckets() throws Exception {
         byte[] xlsxBytes = buildSampleWorkbookWithMultipleN1N2N3AndExcluded();
 

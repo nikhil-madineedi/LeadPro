@@ -38,6 +38,7 @@ import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -110,6 +111,9 @@ public class ExcelService {
     private final ObjectMapper objectMapper;
     private final AccessControlService accessControlService;
     private final AuditService auditService;
+
+    @Value("${app.storage.upload-dir:uploads}")
+    private String uploadDirRoot;
 
     public ExcelService(CustomerRepository customerRepository,
                         CustomerRecoverySummaryRepository summaryRepository,
@@ -590,7 +594,7 @@ public class ExcelService {
 
     private String storeUploadedFile(byte[] bytes, String fileName) {
         try {
-            Path uploadDir = Paths.get("uploads");
+            Path uploadDir = Paths.get(uploadDirRoot);
             Files.createDirectories(uploadDir);
             String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
             Path target = uploadDir.resolve(timestamp + "_" + fileName);

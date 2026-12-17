@@ -43,6 +43,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.ss.util.CellRangeAddress;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -115,6 +116,9 @@ public class DailyExcelService {
     private final AccessControlService accessControlService;
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
+
+    @Value("${app.storage.upload-dir:uploads}")
+    private String uploadDirRoot;
 
     public DailyExcelService(DailyExcelBatchRepository batchRepository,
                              CustomerRepository customerRepository,
@@ -2479,7 +2483,7 @@ public class DailyExcelService {
 
     private String storeFile(byte[] bytes, String fileName) {
         try {
-            Path dir = Paths.get("uploads", "daily");
+            Path dir = Paths.get(uploadDirRoot, "daily");
             Files.createDirectories(dir);
             String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
             Path target = dir.resolve(ts + "_" + fileName);
