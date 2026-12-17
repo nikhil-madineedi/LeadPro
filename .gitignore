@@ -1,0 +1,22 @@
+# Environment and IDE
+.env
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Customer Data Security - NEVER commit bank Excel or CSV files
+*.xlsx
+*.xls
+*.csv
+
+# Backend build & uploaded archives
+backend/target/
+backend/uploads/
+backend/*.log
+
+# Frontend build & deps
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
